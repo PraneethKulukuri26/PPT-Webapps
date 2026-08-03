@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Stack Roadmap - Slide 4</title>
+    <meta name="description" content="Slide 4 of the Webapps Tech Club Orientation presentation">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="slide-container">
+        <!-- Logos Header -->
+        <header class="logos-header" style="top: 1.5rem; padding: 0 4rem;">
+            <img src="images/webapps-logo-transparent.png" alt="Tech Club Logo 1" class="logo" style="height: 50px; padding: 4px;">
+            <img src="images/WhatsApp%20Image%202026-08-01%20at%206.18.49%20PM%20(1).jpeg" alt="Tech Club Logo 2" class="logo" style="height: 50px; padding: 4px;">
+        </header>
+
+        <main class="content-wrapper-left" style="margin-top: 1rem; width: 95%; max-width: 1400px; display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <h1 class="slide-header" style="font-size: 3.5rem; margin-bottom: 0;">Full Stack Roadmap</h1>
+            <h2 class="slide-subheader" style="margin-bottom: 1.5rem;">Click any step to view details</h2>
+
+            <div class="timeline-container">
+                <!-- Step 1 -->
+                <div class="timeline-step" onclick="openModal(1)">
+                    <div class="timeline-icon">1</div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Frontend Basics</h3>
+                        <p class="timeline-desc">Master the core building blocks: <b>HTML, CSS, and JS</b>.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="timeline-step" onclick="openModal(2)">
+                    <div class="timeline-icon">2</div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Modern Frameworks</h3>
+                        <p class="timeline-desc">Build dynamic apps using <b>React, Vue, or Next.js</b>.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="timeline-step" onclick="openModal(3)">
+                    <div class="timeline-icon">3</div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Backend & APIs</h3>
+                        <p class="timeline-desc">Write server logic with <b>Node.js, Python, or Spring</b>.</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="timeline-step" onclick="openModal(4)">
+                    <div class="timeline-icon">4</div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Databases</h3>
+                        <p class="timeline-desc">Store data using relational (<b>SQL</b>) and non-relational DBs.</p>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="timeline-step" onclick="openModal(5)">
+                    <div class="timeline-icon">5</div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">DevOps & Cloud</h3>
+                        <p class="timeline-desc">Deploy and manage apps using <b>Git, Docker, and Cloud</b>.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Navigation Links -->
+        <a href="slide3.html" class="nav-hint" style="left: 4rem; right: auto;">
+            &larr; Prev Slide
+        </a>
+        <a href="slide5.html" class="nav-hint">
+            Next Slide &rarr;
+        </a>
+    </div>
+
+    <!-- Interactive Details Modal -->
+    <div class="modal-overlay" id="detailsModal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <h2 class="modal-title" id="modalTitle">Title</h2>
+            <p class="modal-desc" id="modalDesc">Description goes here.</p>
+            <div class="tech-grid" id="modalGrid">
+                <!-- Tech items injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        const modalData = {
+            1: {
+                title: "Frontend Basics",
+                desc: "The core foundation of every website. HTML provides the structure, CSS handles the visual styling and layout, and JavaScript adds interactivity and dynamic behavior.",
+                tech: ["HTML5", "CSS3", "JavaScript (ES6+)", "DOM Manipulation", "Responsive Design", "Accessibility (a11y)"]
+            },
+            2: {
+                title: "Modern Frontend Frameworks",
+                desc: "Once you master the basics, modern frontend frameworks allow you to build complex, scalable, and highly interactive Single Page Applications (SPAs) much faster.",
+                tech: ["React.js", "Vue.js", "Next.js", "Tailwind CSS", "Redux / Zustand", "TypeScript"]
+            },
+            3: {
+                title: "Backend & APIs",
+                desc: "The server-side logic that powers the frontend. Here you build RESTful or GraphQL APIs, handle business logic, user authentication, and server operations.",
+                tech: ["Node.js", "Express.js", "Python (Django)", "Java (Spring Boot)", "RESTful APIs", "GraphQL", "JWT Auth"]
+            },
+            4: {
+                title: "Databases",
+                desc: "Where the data lives. Full stack developers must understand how to design schemas, query data efficiently, and manage both relational and NoSQL databases.",
+                tech: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Prisma / TypeORM", "Database Design"]
+            },
+            5: {
+                title: "Deployment & DevOps",
+                desc: "Taking your code from your local machine to the cloud so the world can use it. This involves version control, containerization, and continuous integration pipelines.",
+                tech: ["Git & GitHub", "Docker", "AWS / Vercel / Heroku", "CI/CD Pipelines", "Linux Basics", "Nginx"]
+            }
+        };
+
+        function openModal(step) {
+            const data = modalData[step];
+            document.getElementById('modalTitle').innerText = data.title;
+            document.getElementById('modalDesc').innerText = data.desc;
+            
+            const grid = document.getElementById('modalGrid');
+            grid.innerHTML = '';
+            data.tech.forEach(t => {
+                const div = document.createElement('div');
+                div.className = 'tech-item';
+                div.innerText = t;
+                grid.appendChild(div);
+            });
+            
+            document.getElementById('detailsModal').classList.add('active');
+        }
+
+        function closeModal(event) {
+            document.getElementById('detailsModal').classList.remove('active');
+        }
+    </script>
+<script src="navigation.js"></script></body>
+</html>
+
